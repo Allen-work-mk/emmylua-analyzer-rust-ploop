@@ -3,9 +3,9 @@ name = "emmylua_ls"
 version = "0.25.1"
 edition = "2024"
 authors = ["CppCXY"]
-description = "A language server for emmylua."
+description = "A language server for emmylua with PLoop support."
 license = "MIT"
-repository = "https://github.com/CppCXY/emmylua-analyzer-rust"
+repository = "https://github.com/Allen-work-mk/emmylua-analyzer-rust-ploop"
 readme = "README.md"
 keywords = ["emmylua", "doc", "lua"]
 categories = ["development-tools"]
@@ -56,7 +56,7 @@ googletest.workspace = true
 
 
 [[bin]]
-name = "emmylua_ls"
+name = "emmyploop_ls"
 required-features = ["cli"]
 
 [features]

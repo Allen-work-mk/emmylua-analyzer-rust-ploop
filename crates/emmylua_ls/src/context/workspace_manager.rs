@@ -249,7 +249,7 @@ pub fn load_emmy_config(config_root: Option<PathBuf>, client_config: ClientConfi
         dirs::config_dir().map(|path| path.join("emmylua_ls")),
     );
 
-    if let Ok(path) = std::env::var("EMMYLUALS_CONFIG") {
+    if let Ok(path) = std::env::var("EMMYPLOOPLS_CONFIG") {
         let path = PathBuf::from(path);
         if path.exists() {
             log::info!("load config from: {:?}", path);

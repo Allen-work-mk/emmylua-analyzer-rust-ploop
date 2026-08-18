@@ -5,7 +5,7 @@ edition = "2024"
 authors = ["CppCXY"]
 description = "A command-line tool for generating lua documentation."
 license = "MIT"
-repository = "https://github.com/CppCXY/emmylua-analyzer-rust"
+repository = "https://github.com/Allen-work-mk/emmylua-analyzer-rust-ploop"
 readme = "README.md"
 keywords = ["emmylua", "doc", "lua", "cli"]
 categories = ["development-tools"]
@@ -42,7 +42,7 @@ workspace = true
 optional = true
 
 [[bin]]
-name = "emmylua_doc_cli"
+name = "emmyploop_doc_cli"
 required-features = ["cli"]
 
 [features]
