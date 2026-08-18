@@ -7,16 +7,16 @@
         {
             "type": "lldb",
             "request": "launch",
-            "name": "Debug executable 'emmylua_ls-rust'",
+            "name": "Debug executable 'emmyploop_ls-rust'",
             "cargo": {
                 "args": [
                     "build",
-                    "--bin=emmylua_ls",
+                    "--bin=emmyploop_ls",
                     "--package=emmylua_ls",
                     "--target=x86_64-pc-windows-gnu",
                 ],
                 "filter": {
-                    "name": "emmylua_ls",
+                    "name": "emmyploop_ls",
                     "kind": "bin"
                 }
             },

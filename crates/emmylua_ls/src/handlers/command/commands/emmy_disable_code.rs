@@ -21,7 +21,7 @@ pub enum DisableAction {
 pub struct DisableCodeCommand;
 
 impl CommandSpec for DisableCodeCommand {
-    const COMMAND: &str = "emmy.disable.code";
+    const COMMAND: &str = "emmyploop.disable.code";
 
     async fn handle(context: ServerContextSnapshot, args: Vec<Value>) -> Option<()> {
         let action: DisableAction = serde_json::from_value(args.first()?.clone()).ok()?;
@@ -62,7 +62,7 @@ async fn add_disable_project(
 ) -> Option<()> {
     let workspace_manager = workspace_manager.read().await;
     let main_workspace = workspace_manager.workspace_folders.first()?;
-    let emmyrc_path = main_workspace.root.join(".emmyrc.json");
+    let emmyrc_path = main_workspace.root.join(".emmyplooprc.json");
     let mut emmyrc = load_configs_raw(vec![emmyrc_path.clone()], None);
     drop(workspace_manager);
 

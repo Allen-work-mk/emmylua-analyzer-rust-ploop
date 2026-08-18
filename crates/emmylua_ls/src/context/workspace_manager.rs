@@ -237,7 +237,7 @@ impl WorkspaceManager {
     }
 }
 
-const CONFIG_FILE_NAMES: [&str; 3] = [".luarc.json", ".emmyrc.json", ".emmyrc.lua"];
+const CONFIG_FILE_NAMES: [&str; 3] = [".luarc.json", ".emmyplooprc.json", ".emmyplooprc.lua"];
 const CONFIG_RELOAD_DELAY: Duration = Duration::from_secs(2);
 
 pub fn load_emmy_config(config_root: Option<PathBuf>, client_config: ClientConfig) -> Arc<Emmyrc> {
@@ -246,7 +246,7 @@ pub fn load_emmy_config(config_root: Option<PathBuf>, client_config: ClientConfi
     extend_config_files(&mut config_files, dirs::home_dir());
     extend_config_files(
         &mut config_files,
-        dirs::config_dir().map(|path| path.join("emmylua_ls")),
+        dirs::config_dir().map(|path| path.join("emmyploop_ls")),
     );
 
     if let Ok(path) = std::env::var("EMMYPLOOPLS_CONFIG") {

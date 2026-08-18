@@ -214,7 +214,7 @@ async fn config_reload_is_not_cancelled_by_reindex() {
     let library_root = workspace.path(".test-deps/runtime/lua/vim");
     let library_file = workspace.write_file(".test-deps/runtime/lua/vim/shared.lua");
     let library_uri = file_path_to_uri(&library_file).unwrap();
-    let config_path = workspace.path(".emmyrc.json");
+    let config_path = workspace.path(".emmyplooprc.json");
     fs::write(
         &config_path,
         format!(

@@ -21,7 +21,7 @@
   - Unused code
   - Code style issues
   - ...and more!
-- **⚙️ Highly Configurable**: Fine-grained control over each diagnostic via `.emmyrc.json` or `.luarc.json` files, including enabling/disabling and severity levels.
+- **⚙️ Highly Configurable**: Fine-grained control over each diagnostic via `.emmyplooprc.json` or `.luarc.json` files, including enabling/disabling and severity levels.
 - **💻 Cross-Platform**: Supports Windows, macOS, and Linux.
 - **CI/CD Friendly**: Easily integrates into continuous integration workflows to ensure team code quality.
 
@@ -42,49 +42,49 @@ cargo install emmylua_check
 
 Analyze all Lua files in the current directory:
 ```shell
-emmylua_check .
+emmyploop_check .
 ```
 
 Analyze a specific workspace directory:
 ```shell
-emmylua_check ./src
+emmyploop_check ./src
 ```
 
 ### Advanced Usage
 
 #### Specify Configuration File
 
-Use a specific `.emmyrc.json` configuration file:
+Use a specific `.emmyplooprc.json` configuration file:
 ```shell
-emmylua_check . -c ./config/.emmyrc.json
+emmyploop_check . -c ./config/.emmyplooprc.json
 ```
 
 #### Ignore Specific Files or Directories
 
 Ignore files in the `vender` and `test` directories:
 ```shell
-emmylua_check . -i "vender/**,test/**"
+emmyploop_check . -i "vender/**,test/**"
 ```
 
 #### Output in JSON Format
 
 Output diagnostics in JSON format to a file for further processing:
 ```shell
-emmylua_check . -f json --output ./diag.json
+emmyploop_check . -f json --output ./diag.json
 ```
 
 #### Filter by Severity
 
 Only output warnings and errors:
 ```shell
-emmylua_check . --severity warn
+emmyploop_check . --severity warn
 ```
 
 #### GitHub Actions Annotations
 
 Output diagnostics as [GitHub Actions workflow commands](https://docs.github.com/actions/reference/workflow-commands-for-github-actions#setting-an-error-message), so issues appear as inline annotations on the changed lines in pull requests:
 ```shell
-emmylua_check . -f github
+emmyploop_check . -f github
 ```
 
 Example output:
@@ -97,9 +97,9 @@ Example output:
 
 ## ⚙️ Configuration
 
-`emmylua_check` shares the same configuration system as the EmmyLua Language Server. You can create a `.emmyrc.json` file in your project root to configure diagnostic rules.
+`emmylua_check` shares the same configuration system as the EmmyLua Language Server. You can create a `.emmyplooprc.json` file in your project root to configure diagnostic rules.
 
-**Example `.emmyrc.json`:**
+**Example `.emmyplooprc.json`:**
 ```json
 {
   "diagnostics": {
@@ -134,13 +134,13 @@ jobs:
       - name: Install emmylua_check
         run: cargo install emmylua_check
       - name: Run check
-        run: emmylua_check . -f github
+        run: emmyploop_check . -f github
 ```
 
 With `--warnings-as-errors`, the workflow fails the build when warnings are present, while still showing them as annotations:
 ```yaml
       - name: Run check (warnings as errors)
-        run: emmylua_check . -f github --warnings-as-errors
+        run: emmyploop_check . -f github --warnings-as-errors
 ```
 
 ---
@@ -148,13 +148,13 @@ With `--warnings-as-errors`, the workflow fails the build when warnings are pres
 ## Command Line Options
 
 ```
-Usage: emmylua_check [OPTIONS] [WORKSPACE]...
+Usage: emmyploop_check [OPTIONS] [WORKSPACE]...
 
 Arguments:
   [WORKSPACE]...  Path(s) to workspace directory
 
 Options:
-  -c, --config <CONFIG>                Path to configuration file. If not provided, ".emmyrc.json" and ".luarc.json" will be searched in the workspace directory
+  -c, --config <CONFIG>                Path to configuration file. If not provided, ".emmyplooprc.json" and ".luarc.json" will be searched in the workspace directory
   -i, --ignore <IGNORE>                Comma-separated list of ignore patterns. Patterns must follow glob syntax
   -f, --output-format <OUTPUT_FORMAT>  Specify output format [default: text] [possible values: json, text, sarif, github]
       --output <OUTPUT>                Specify output target (stdout or file path, only used when output_format is json) [default: stdout]

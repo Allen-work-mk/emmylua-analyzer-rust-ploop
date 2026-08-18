@@ -9,7 +9,7 @@ pub fn get_best_resources_dir() -> PathBuf {
         // On Windows, try LOCALAPPDATA first
         if let Ok(local_app_data) = std::env::var("LOCALAPPDATA") {
             PathBuf::from(local_app_data)
-                .join("emmylua_ls")
+                .join("emmyploop_ls")
                 .join("resources")
         } else {
             // Fall back to the directory next to the executable
@@ -19,7 +19,7 @@ pub fn get_best_resources_dir() -> PathBuf {
         // On non-Windows platforms, try XDG_DATA_HOME first
         if let Ok(xdg_data_home) = std::env::var("XDG_DATA_HOME") {
             PathBuf::from(xdg_data_home)
-                .join("emmylua_ls")
+                .join("emmyploop_ls")
                 .join("resources")
         } else {
             // If XDG_DATA_HOME is not set, use default XDG path
@@ -27,7 +27,7 @@ pub fn get_best_resources_dir() -> PathBuf {
                 PathBuf::from(home)
                     .join(".local")
                     .join("share")
-                    .join("emmylua_ls")
+                    .join("emmyploop_ls")
                     .join("resources")
             } else {
                 // Fall back to the directory next to the executable

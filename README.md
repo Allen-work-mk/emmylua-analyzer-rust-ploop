@@ -28,10 +28,10 @@
 
 | Crate | Binary | Description |
 | --- | --- | --- |
-| `emmylua_ls` | `emmylua_ls` | Language server with completion, diagnostics, hover, rename, semantic tokens, and more |
+| `emmylua_ls` | `emmyploop_ls` | Language server with completion, diagnostics, hover, rename, semantic tokens, and more |
 | `emmylua_formatter` | `luafmt` | Deterministic, width-aware Lua & EmmyLua code formatter |
-| `emmylua_check` | `emmylua_check` | Static analyzer / linter with 50+ diagnostics, CI friendly |
-| `emmylua_doc_cli` | `emmylua_doc_cli` | Documentation generator from source code and annotations (HTML/Markdown/JSON) |
+| `emmylua_check` | `emmyploop_check` | Static analyzer / linter with 50+ diagnostics, CI friendly |
+| `emmylua_doc_cli` | `emmyploop_doc_cli` | Documentation generator from source code and annotations (HTML/Markdown/JSON) |
 | `emmylua_parser` | — | Lua and EmmyLua parser library |
 | `emmylua_code_analysis` | — | Code analysis library powering the language server |
 | `emmylua_parser_desc` | — | Parser for markup within Lua comments |
@@ -57,8 +57,8 @@ Or download pre-built binaries from the [Releases](https://github.com/EmmyLuaLs/
 
 Before connecting your editor:
 
-1. Install `emmylua_ls` and make sure it is available in `PATH`, or use an absolute binary path in your LSP client.
-2. Add a project config file such as `.emmyrc.json`, `.luarc.json`, or `.emmyrc.lua`.
+1. Install `emmyploop_ls` and make sure it is available in `PATH`, or use an absolute binary path in your LSP client.
+2. Add a project config file such as `.emmyplooprc.json`, `.luarc.json`, or `.emmyplooprc.lua`.
 3. Restart the language server after changing global editor or workspace configuration.
 
 See the [Configuration Guide](./docs/config/emmyrc_json_EN.md) for all supported options.
@@ -68,9 +68,9 @@ See the [Configuration Guide](./docs/config/emmyrc_json_EN.md) for all supported
 
 Recommended setup:
 
-1. Install the [EmmyLua Extension](https://marketplace.visualstudio.com/items?itemName=tangzx.emmylua).
+1. Install the EmmyPLoop VS Code extension from this fork.
 2. Open a Lua workspace.
-3. Add `.emmyrc.json` at the project root if you need custom runtime, diagnostics, or library paths.
+3. Add `.emmyplooprc.json` at the project root if you need custom runtime, diagnostics, or library paths.
 
 This is the easiest way to get completion, diagnostics, hover, formatting, semantic tokens, and project indexing with minimal manual setup.
 
@@ -82,13 +82,13 @@ This is the easiest way to get completion, diagnostics, hover, formatting, seman
 Neovim 0.11+ example:
 
 ```lua
-vim.lsp.config("emmylua_ls", {
-	cmd = { "emmylua_ls" },
+vim.lsp.config("emmyploop_ls", {
+	cmd = { "emmyploop_ls" },
 	filetypes = { "lua" },
-	root_markers = { ".emmyrc.json", ".luarc.json", ".git" },
+	root_markers = { ".emmyplooprc.json", ".luarc.json", ".git" },
 })
 
-vim.lsp.enable("emmylua_ls")
+vim.lsp.enable("emmyploop_ls")
 ```
 
 If you manage servers manually, replace `cmd` with the full path to your binary.
@@ -100,20 +100,20 @@ If you manage servers manually, replace `cmd` with the full path to your binary.
 
 Install the [EmmyLua2 Plugin](https://plugins.jetbrains.com/plugin/25076-emmylua2) from the JetBrains Marketplace.
 
-For most projects, no extra setup is required beyond opening the workspace. Add `.emmyrc.json` if you need custom workspace roots, library paths, or stricter diagnostics.
+For most projects, no extra setup is required beyond opening the workspace. Add `.emmyplooprc.json` if you need custom workspace roots, library paths, or stricter diagnostics.
 
 </details>
 
 <details>
 <summary><b>Other editors</b></summary>
 
-Any editor with LSP support can use `emmylua_ls` over stdio, which is the default and recommended mode.
+Any editor with LSP support can use `emmyploop_ls` over stdio, which is the default and recommended mode.
 
 Typical client command:
 
 ```json
 {
-	"command": "emmylua_ls",
+	"command": "emmyploop_ls",
 	"args": []
 }
 ```
@@ -121,14 +121,14 @@ Typical client command:
 Use TCP only when you explicitly want a remote or debug-friendly setup:
 
 ```bash
-emmylua_ls -c tcp --ip 127.0.0.1 --port 5007
+emmyploop_ls -c tcp --ip 127.0.0.1 --port 5007
 ```
 
 Useful client root markers:
 
-- `.emmyrc.json`
+- `.emmyplooprc.json`
 - `.luarc.json`
-- `.emmyrc.lua`
+- `.emmyplooprc.lua`
 - `.git`
 
 </details>
@@ -204,18 +204,18 @@ See the [Formatter Guide](./docs/emmylua_formatter/README_EN.md) for behavior, o
 ### Static Analyzer
 
 ```bash
-emmylua_check .                              # Analyze the current directory
-emmylua_check ./src -c ./config/.emmyrc.json # Use a specific config file
-emmylua_check . -i "vender/**,test/**"       # Ignore files/directories
-emmylua_check . --severity warn              # Only show warnings and above
-emmylua_check . -f json --output ./diag.json # Output diagnostics as JSON
-emmylua_check . -f sarif                     # Output diagnostics as SARIF
-emmylua_check . -f github                    # GitHub Actions inline annotations
+emmyploop_check .                              # Analyze the current directory
+emmyploop_check ./src -c ./config/.emmyplooprc.json # Use a specific config file
+emmyploop_check . -i "vender/**,test/**"       # Ignore files/directories
+emmyploop_check . --severity warn              # Only show warnings and above
+emmyploop_check . -f json --output ./diag.json # Output diagnostics as JSON
+emmyploop_check . -f sarif                     # Output diagnostics as SARIF
+emmyploop_check . -f github                    # GitHub Actions inline annotations
 ```
 
 | Parameter | Description |
 |-----------|-------------|
-| `-c, --config` | Path to config file (`.emmyrc.json` / `.luarc.json` searched by default) |
+| `-c, --config` | Path to config file (`.emmyplooprc.json` / `.luarc.json` searched by default) |
 | `-i, --ignore` | Comma-separated glob patterns to ignore |
 | `-f, --output-format` | `text` (default), `json`, `sarif`, `github` |
 | `--output` | Output target (stdout or file) |
@@ -225,11 +225,11 @@ emmylua_check . -f github                    # GitHub Actions inline annotations
 ### Documentation Generator
 
 ```bash
-emmylua_doc_cli ./src -o ./docs                     # Generate HTML docs from ./src
-emmylua_doc_cli . -f markdown -o ./docs             # Generate Markdown docs
-emmylua_doc_cli . -f json -o ./api.json             # Generate a JSON AST
-emmylua_doc_cli . -o ./docs --site-name "My Project"
-emmylua_doc_cli . -o ./docs --exclude "third_party/**,test/**"
+emmyploop_doc_cli ./src -o ./docs                     # Generate HTML docs from ./src
+emmyploop_doc_cli . -f markdown -o ./docs             # Generate Markdown docs
+emmyploop_doc_cli . -f json -o ./api.json             # Generate a JSON AST
+emmyploop_doc_cli . -o ./docs --site-name "My Project"
+emmyploop_doc_cli . -o ./docs --exclude "third_party/**,test/**"
 ```
 
 | Parameter | Description |
@@ -249,11 +249,11 @@ The project reads configuration from the workspace root, in order of preference:
 
 | File | Notes |
 | --- | --- |
-| `.emmyrc.json` | Recommended, full feature support, JSON schema available |
+| `.emmyplooprc.json` | Recommended, full feature support, JSON schema available |
 | `.luarc.json` | Useful when migrating from LuaLS |
-| `.emmyrc.lua` | Lua-based config, evaluated with the embedded `luars` runtime |
+| `.emmyplooprc.lua` | Lua-based config, evaluated with the embedded `luars` runtime |
 
-Example `.emmyrc.json`:
+Example `.emmyplooprc.json`:
 
 ```json
 {

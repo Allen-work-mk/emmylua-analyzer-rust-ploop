@@ -2,11 +2,11 @@
 
 [中文版](external_formatter_options_CN.md)
 
-EmmyLua_ls supports using external formatting tools to format Lua code. By configuring the `.emmyrc.json` file, you can integrate any code formatting tool that supports command line interface.
+EmmyLua_ls supports using external formatting tools to format Lua code. By configuring the `.emmyplooprc.json` file, you can integrate any code formatting tool that supports command line interface.
 
 ## Configuration Format
 
-In the `.emmyrc.json` file, you can configure external formatting tools:
+In the `.emmyplooprc.json` file, you can configure external formatting tools:
 
 Document formatting configuration:
 ```json

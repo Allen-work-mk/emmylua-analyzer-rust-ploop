@@ -51,7 +51,7 @@ impl SarifOutputWriter {
     }
 
     fn ensure_tool(&mut self) -> String {
-        let tool_name = "emmylua_check".to_string();
+        let tool_name = "emmyploop_check".to_string();
         if !self.tools.contains_key(&tool_name) {
             let tool = json!({
                 "name": CRATE_NAME,

@@ -12,7 +12,7 @@ use super::CommandSpec;
 pub struct AddDocTagCommand;
 
 impl CommandSpec for AddDocTagCommand {
-    const COMMAND: &str = "emmy.add.doctag";
+    const COMMAND: &str = "emmyploop.add.doctag";
 
     async fn handle(context: ServerContextSnapshot, args: Vec<Value>) -> Option<()> {
         let tag_name: String = serde_json::from_value(args.first()?.clone()).ok()?;
@@ -34,7 +34,7 @@ pub fn make_auto_doc_tag_command(title: &str, tag_name: &str) -> Command {
 async fn add_doc_tag(workspace_manager: &RwLock<WorkspaceManager>, tag_name: String) -> Option<()> {
     let workspace_manager = workspace_manager.read().await;
     let main_workspace = workspace_manager.workspace_folders.first()?;
-    let emmyrc_path = main_workspace.root.join(".emmyrc.json");
+    let emmyrc_path = main_workspace.root.join(".emmyplooprc.json");
     let mut emmyrc = load_configs_raw(vec![emmyrc_path.clone()], None);
     drop(workspace_manager);
 

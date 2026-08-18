@@ -2,13 +2,13 @@
 
 [English](./emmyrc_json_EN.md)
 
-EmmyLua Analyzer Rust 推荐把配置写在项目根目录的 `.emmyrc.json` 中。
+EmmyLua Analyzer Rust 推荐把配置写在项目根目录的 `.emmyplooprc.json` 中。
 
 兼容的配置文件：
 
-- `.emmyrc.json`：推荐，功能最完整
+- `.emmyplooprc.json`：推荐，功能最完整
 - `.luarc.json`：兼容已有 LuaLS 配置
-- `.emmyrc.lua`：适合动态生成配置
+- `.emmyplooprc.lua`：适合动态生成配置
 
 ## 快速开始
 
@@ -492,7 +492,7 @@ EmmyLua Analyzer Rust 推荐把配置写在项目根目录的 `.emmyrc.json` 中
 
 ## 建议
 
-- 新项目优先使用 `.emmyrc.json`
+- 新项目优先使用 `.emmyplooprc.json`
 - 有现成 LuaLS 项目时，可先沿用 `.luarc.json`
 - `workspace.library` 与 `workspace.workspaceRoots` 建议尽早配置，否则跳转、补全和诊断的结果会比较分散
 - 若项目依赖第三方库可见性约束，可考虑启用 `strict.requireExportGlobal`

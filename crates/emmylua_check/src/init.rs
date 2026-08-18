@@ -82,6 +82,7 @@ pub async fn load_workspace(
                 vec![
                     main_path.join(".luarc.json"),
                     main_path.join(".emmyplooprc.json"),
+                    main_path.join(".emmyplooprc.lua"),
                 ]
                 .into_iter()
                 .filter(|path| path.exists())

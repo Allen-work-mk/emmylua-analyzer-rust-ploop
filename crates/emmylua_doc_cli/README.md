@@ -39,7 +39,7 @@ Alternatively, you can grab pre-built binaries from the [**GitHub Releases**](ht
 
 Generate documentation for all Lua files in the `src` directory and output to the default `./docs` folder:
 ```shell
-emmylua_doc_cli ./src -o ./docs
+emmyploop_doc_cli ./src -o ./docs
 ```
 
 ### Advanced Usage
@@ -48,21 +48,21 @@ emmylua_doc_cli ./src -o ./docs
 
 Output the documentation structure as a JSON file for custom processing:
 ```shell
-emmylua_doc_cli . -f json -o ./api.json
+emmyploop_doc_cli . -f json -o ./api.json
 ```
 
 #### Customize Site Name
 
 Set a custom name for the generated documentation site:
 ```shell
-emmylua_doc_cli . -o ./docs --site-name "My Awesome Project"
+emmyploop_doc_cli . -o ./docs --site-name "My Awesome Project"
 ```
 
 #### Ignore Files
 
 Exclude certain directories or files from the documentation:
 ```shell
-emmylua_doc_cli . -o ./docs --ignore "third_party/**,test/**"
+emmyploop_doc_cli . -o ./docs --ignore "third_party/**,test/**"
 ```
 
 ---
@@ -94,7 +94,7 @@ jobs:
         run: cargo install emmylua_doc_cli
 
       - name: Generate Docs
-        run: emmylua_doc_cli ./src -o ./docs --site-name "My Project"
+        run: emmyploop_doc_cli ./src -o ./docs --site-name "My Project"
 ```
 
 ---
@@ -102,13 +102,13 @@ jobs:
 ## Command Line Options
 
 ```
-Usage: emmylua_doc_cli [OPTIONS] [WORKSPACE]...
+Usage: emmyploop_doc_cli [OPTIONS] [WORKSPACE]...
 
 Arguments:
   [WORKSPACE]...  Path to the workspace directory
 
 Options:
-  -c, --config <CONFIG>                        Configuration file paths. If not provided, both ".emmyrc.json" and ".luarc.json" will be searched in the workspace directory
+  -c, --config <CONFIG>                        Configuration file paths. If not provided, both ".emmyplooprc.json" and ".luarc.json" will be searched in the workspace directory
       --include <INCLUDE>                      Comma separated list of include patterns. Patterns must follow glob syntax. It will override the default include patterns.
       --ignore <EXCLUDE>                       Comma separated list of exclude patterns. Patterns must follow glob syntax(deprecated, use --exclude instead)
       --exclude <EXCLUDE>                      Comma separated list of exclude patterns. Patterns must follow glob syntax. Exclude patterns take precedence over include patterns

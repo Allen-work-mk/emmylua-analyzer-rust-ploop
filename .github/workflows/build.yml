@@ -30,7 +30,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       PACKAGE_ARGS: -p emmylua_ls -p emmylua_check -p emmylua_doc_cli -p emmylua_formatter
-      BINARY_NAMES: emmylua_ls emmylua_check emmylua_doc_cli luafmt
+      BINARY_NAMES: emmyploop_ls emmyploop_check emmyploop_doc_cli luafmt
     steps:
       - uses: actions/checkout@v4
         with:

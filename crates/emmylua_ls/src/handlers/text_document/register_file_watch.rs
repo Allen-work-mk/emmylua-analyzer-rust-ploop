@@ -18,18 +18,18 @@ use crate::{
 };
 use emmylua_code_analysis::{WorkspaceFileMatcher, WorkspaceFolder};
 
-const WATCH_FILES_REGISTRATION_ID: &str = "emmylua_watch_files";
+const WATCH_FILES_REGISTRATION_ID: &str = "emmyploop_watch_files";
 const WATCHED_CONFIG_GLOBS: [&str; 4] = [
     "**/.editorconfig",
     "**/.luarc.json",
-    "**/.emmyrc.json",
-    "**/.emmyrc.lua",
+    "**/.emmyplooprc.json",
+    "**/.emmyplooprc.lua",
 ];
 const WATCHED_CONFIG_FILE_NAMES: [&str; 4] = [
     ".editorconfig",
     ".luarc.json",
-    ".emmyrc.json",
-    ".emmyrc.lua",
+    ".emmyplooprc.json",
+    ".emmyplooprc.lua",
 ];
 
 pub async fn register_files_watch(context: ServerContextSnapshot) {

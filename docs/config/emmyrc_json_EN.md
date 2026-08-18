@@ -2,13 +2,13 @@
 
 [中文版](./emmyrc_json_CN.md)
 
-EmmyLua Analyzer Rust recommends keeping project configuration in `.emmyrc.json` at the workspace root.
+EmmyLua Analyzer Rust recommends keeping project configuration in `.emmyplooprc.json` at the workspace root.
 
 Supported config files:
 
-- `.emmyrc.json`: recommended, full feature support
+- `.emmyplooprc.json`: recommended, full feature support
 - `.luarc.json`: useful when migrating from existing LuaLS setups
-- `.emmyrc.lua`: useful for dynamically generated config
+- `.emmyplooprc.lua`: useful for dynamically generated config
 
 ## Quick Start
 
@@ -492,8 +492,8 @@ External tool object:
 
 ## Recommendations
 
-- Prefer `.emmyrc.json` for new projects
-- When migrating from LuaLS, keep `.luarc.json` first and move to `.emmyrc.json` gradually
+- Prefer `.emmyplooprc.json` for new projects
+- When migrating from LuaLS, keep `.luarc.json` first and move to `.emmyplooprc.json` gradually
 - Configure `workspace.library` and `workspace.workspaceRoots` early, otherwise navigation, completion, and diagnostics will be less precise
 - If your team uses custom doc tags, remember to add them to `doc.knownTags`
 - If you want stricter third-party library visibility, consider enabling `strict.requireExportGlobal`

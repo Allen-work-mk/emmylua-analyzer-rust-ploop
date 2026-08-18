@@ -95,7 +95,7 @@ fn get_file_type(uri: &Uri) -> Option<WatchedFileType> {
     let path = uri_to_file_path(uri)?;
     let file_name = path.file_name()?.to_str()?;
     match file_name {
-        ".emmyrc.json" | ".luarc.json" | ".emmyrc.lua" => Some(WatchedFileType::Emmyrc),
+        ".emmyplooprc.json" | ".luarc.json" | ".emmyplooprc.lua" => Some(WatchedFileType::Emmyrc),
         _ => Some(WatchedFileType::Lua),
     }
 }
