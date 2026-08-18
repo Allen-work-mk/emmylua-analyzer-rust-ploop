@@ -43,6 +43,7 @@ optional = true
 
 [[bin]]
 name = "emmyploop_doc_cli"
+path = "src/bin/emmylua_doc_cli.rs"
 required-features = ["cli"]
 
 [features]

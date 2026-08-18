@@ -10,7 +10,7 @@ use log::{LevelFilter, info};
 
 use crate::cmd_args::{CmdArgs, LogLevel};
 
-const CRATE_NAME: &str = env!("CARGO_PKG_NAME");
+const SERVER_NAME: &str = "emmyploop_ls";
 const CRATE_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 pub fn init_logger(root: Option<&str>, cmd_args: &CmdArgs) {
@@ -93,7 +93,7 @@ pub fn init_logger(root: Option<&str>, cmd_args: &CmdArgs) {
 
     let uri = file_path_to_uri(&log_file_path).unwrap();
     eprintln!("init logger success with file: {}", uri.as_str());
-    info!("{} v{}", CRATE_NAME, CRATE_VERSION);
+    info!("{} v{}", SERVER_NAME, CRATE_VERSION);
 }
 
 fn init_stderr_logger(level: LevelFilter) {
@@ -117,5 +117,5 @@ fn init_stderr_logger(level: LevelFilter) {
         return;
     }
 
-    info!("{} v{}", CRATE_NAME, CRATE_VERSION);
+    info!("{} v{}", SERVER_NAME, CRATE_VERSION);
 }

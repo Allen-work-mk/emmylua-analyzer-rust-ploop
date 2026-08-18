@@ -13,7 +13,7 @@ use std::error::Error;
 use crate::cmd_args::{self, CmdArgs};
 use crate::handlers::server_capabilities;
 
-const CRATE_NAME: &str = env!("CARGO_PKG_NAME");
+const SERVER_NAME: &str = "emmyploop_ls";
 const CRATE_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 #[allow(unused)]
@@ -34,7 +34,7 @@ pub async fn run_ls(cmd_args: CmdArgs) -> Result<(), Box<dyn Error + Sync + Send
     let initialize_data = serde_json::json!({
         "capabilities": server_capabilities,
         "serverInfo": {
-            "name": CRATE_NAME,
+            "name": SERVER_NAME,
             "version": CRATE_VERSION
         }
     });

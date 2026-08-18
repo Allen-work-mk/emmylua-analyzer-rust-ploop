@@ -6,7 +6,7 @@ use crate::context::ClientId;
 #[allow(unused)]
 #[derive(Debug, Clone)]
 #[cfg_attr(feature = "cli", derive(Parser))]
-#[cfg_attr(feature = "cli", command(version))]
+#[cfg_attr(feature = "cli", command(name = "emmyploop_ls", version))]
 pub struct CmdArgs {
     /// Communication method
     #[cfg_attr(feature = "cli", structopt(long, short, default_value = "stdio"))]

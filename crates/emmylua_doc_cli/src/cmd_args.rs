@@ -2,7 +2,7 @@ use clap::{Parser, ValueEnum};
 use std::path::PathBuf;
 
 #[derive(Debug, Parser)]
-#[command(version)]
+#[command(name = "emmyploop_doc_cli", version)]
 pub struct CmdArgs {
     /// Configuration file paths.
     /// If not provided, both ".emmyplooprc.json" and ".luarc.json" will be searched in the workspace

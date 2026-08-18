@@ -57,6 +57,7 @@ googletest.workspace = true
 
 [[bin]]
 name = "emmyploop_ls"
+path = "src/bin/emmylua_ls.rs"
 required-features = ["cli"]
 
 [features]

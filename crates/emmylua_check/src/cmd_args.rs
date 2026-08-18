@@ -7,7 +7,7 @@ use std::path::PathBuf;
 #[allow(unused)]
 #[derive(Debug, Clone)]
 #[cfg_attr(feature = "cli", derive(Parser))]
-#[cfg_attr(feature = "cli", command(version))]
+#[cfg_attr(feature = "cli", command(name = "emmyploop_check", version))]
 pub struct CmdArgs {
     /// Configuration file paths.
     /// If not provided, both ".emmyplooprc.json" ".emmyplooprc.lua" and ".luarc.json" will be searched in the workspace
