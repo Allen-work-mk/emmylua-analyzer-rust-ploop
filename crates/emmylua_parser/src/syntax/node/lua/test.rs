@@ -55,4 +55,74 @@ mod tests {
         let index_expr = root.descendants::<LuaIndexExpr>().next().unwrap();
         assert_eq!(index_expr.get_access_path().unwrap(), "name.[okok.yes]");
     }
+
+    #[test]
+    fn test_ploop_class_is_chained_calls() {
+        use crate::LuaExpr;
+
+        let tree = get_tree(r#"class "Person" (function(_ENV) end)"#);
+        let calls: Vec<_> = tree.get_chunk_node().descendants::<LuaCallExpr>().collect();
+        assert_eq!(calls.len(), 2, "class name + body is two CallExprs");
+
+        match calls[0].get_prefix_expr() {
+            Some(LuaExpr::CallExpr(_)) => {}
+            other => panic!("outer prefix should be CallExpr, got {other:?}"),
+        }
+        let outer_args: Vec<_> = calls[0].get_args_list().unwrap().get_args().collect();
+        assert_eq!(outer_args.len(), 1);
+        assert!(matches!(outer_args[0], LuaExpr::ClosureExpr(_)));
+
+        match calls[1].get_prefix_expr() {
+            Some(LuaExpr::NameExpr(name)) => {
+                assert_eq!(name.get_name_text().as_deref(), Some("class"));
+            }
+            other => panic!("inner prefix should be NameExpr(class), got {other:?}"),
+        }
+        let inner_args: Vec<_> = calls[1].get_args_list().unwrap().get_args().collect();
+        assert_eq!(inner_args.len(), 1);
+        match &inner_args[0] {
+            LuaExpr::LiteralExpr(lit) => {
+                let crate::LuaLiteralToken::String(s) = lit.get_literal().unwrap() else {
+                    panic!("inner arg should be string literal");
+                };
+                assert_eq!(s.get_value(), "Person");
+            }
+            other => panic!("inner arg should be LiteralExpr, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn test_ploop_property_is_chained_calls() {
+        use crate::LuaExpr;
+
+        let tree = get_tree(r#"property "Name" { type = String }"#);
+        let calls: Vec<_> = tree.get_chunk_node().descendants::<LuaCallExpr>().collect();
+        assert_eq!(calls.len(), 2, "property name + table is two CallExprs");
+
+        match calls[0].get_prefix_expr() {
+            Some(LuaExpr::CallExpr(_)) => {}
+            other => panic!("outer prefix should be CallExpr, got {other:?}"),
+        }
+        let outer_args: Vec<_> = calls[0].get_args_list().unwrap().get_args().collect();
+        assert_eq!(outer_args.len(), 1);
+        assert!(matches!(outer_args[0], LuaExpr::TableExpr(_)));
+
+        match calls[1].get_prefix_expr() {
+            Some(LuaExpr::NameExpr(name)) => {
+                assert_eq!(name.get_name_text().as_deref(), Some("property"));
+            }
+            other => panic!("inner prefix should be NameExpr(property), got {other:?}"),
+        }
+        let inner_args: Vec<_> = calls[1].get_args_list().unwrap().get_args().collect();
+        assert_eq!(inner_args.len(), 1);
+        match &inner_args[0] {
+            LuaExpr::LiteralExpr(lit) => {
+                let crate::LuaLiteralToken::String(s) = lit.get_literal().unwrap() else {
+                    panic!("inner arg should be string literal");
+                };
+                assert_eq!(s.get_value(), "Name");
+            }
+            other => panic!("inner arg should be LiteralExpr, got {other:?}"),
+        }
+    }
 }

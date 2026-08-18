@@ -4,6 +4,7 @@ mod doc;
 mod flow;
 mod infer_cache_manager;
 mod lua;
+mod ploop;
 mod unresolve;
 
 use crate::{
@@ -42,6 +43,7 @@ pub fn analyze(db: &mut DbIndex, need_analyzed_files: Vec<InFiled<LuaChunk>>, co
         let _p = Profile::cond_new(&profile_log, context.tree_list.len() > 1);
         run_analysis::<decl::DeclAnalysisPipeline>(db, &mut context);
         run_analysis::<doc::DocAnalysisPipeline>(db, &mut context);
+        run_analysis::<ploop::PloopAnalysisPipeline>(db, &mut context);
         run_analysis::<flow::FlowAnalysisPipeline>(db, &mut context);
         run_analysis::<lua::LuaAnalysisPipeline>(db, &mut context);
         run_analysis::<unresolve::UnResolveAnalysisPipeline>(db, &mut context);

@@ -17,7 +17,20 @@ class "Person" (function(_ENV)
 end)
 ```
 
-在 CST 里就是 `LuaCallExpr`（callee 为名字 `class`，实参为字符串 + 闭包）。Lua 解析器已经能完整解析。语言服务器缺的是定义期语义：这段调用在构造类型，而不是随便调函数。
+在 CST 里这是**链式调用**，不是一次调用两个参数。Lua 里 `f "str" (expr)` 会解析成两次 `LuaCallExpr`：
+
+```
+外层 CallExpr
+  prefix = 内层 CallExpr(class "Person")
+  args   = [ClosureExpr]
+内层 CallExpr
+  prefix = NameExpr("class")
+  args   = [Literal "Person"]
+```
+
+`property "Name" { type = String }` 同理：外层 prefix 是 `property "Name"` 这次调用，外层实参是 table。
+
+Lua 解析器已经能完整解析。语言服务器缺的是定义期语义：这段调用在构造类型，而不是随便调函数。
 
 EmmyLua 分析器已有完整类型索引：`---@class` 在 decl pass 登记 `LuaTypeDecl`，`---@field` 在 doc pass 挂 `LuaMember`，补全 / 悬停 / 定义跳转只读 `DbIndex`。第一刀把 PLoop 降解进这套索引，不改 parser，不改 LSP handler。
 
@@ -79,11 +92,26 @@ decl → doc → ploop → flow → lua → unresolve
 
 ## 识别规则（无歧义）
 
-只匹配**同时**满足以下条件的 `LuaCallExpr`：
+PLoop 源码里常见的是无括号链式调用。第一刀同时识别两种合法 Lua 写法。
 
-1. `get_prefix_expr()` 是 `LuaExpr::NameExpr`，名字文本恰好为 `class`（大小写敏感，不匹配 `Class` / `M.class`）。
-2. 实参列表里存在**恰好一个**字符串字面量，作为类名。类名是该字符串的值，允许含点（`"System.Person"` 的类型 id 用完整字符串，与 `LuaTypeDeclId::global` 一致）。
-3. 实参列表里存在**恰好一个** `LuaClosureExpr`，作为定义体。
+### class：链式（主路径）
+
+匹配外层 `LuaCallExpr`，**同时**满足：
+
+1. `get_prefix_expr()` 是 `LuaExpr::CallExpr`（内层调用）。
+2. 内层 `get_prefix_expr()` 是 `LuaExpr::NameExpr`，名字文本恰好为 `class`（大小写敏感，不匹配 `Class` / `M.class`）。
+3. 内层实参**恰好一个**，且是字符串字面量。类名是该字符串的值，允许含点（`"System.Person"` 的类型 id 用完整字符串，与 `LuaTypeDeclId::global` 一致）。
+4. 外层实参**恰好一个**，且是 `LuaClosureExpr`，作为定义体。
+
+内层那次只有字符串、没有闭包的 `class "Person"` **单独出现时不登记类型**。遍历到它时因缺少闭包而跳过；真正登记的是带闭包的外层调用。
+
+### class：一次调用（次路径）
+
+也匹配 `class("Person", function(_ENV) ... end)` 这种括号写法：
+
+1. `get_prefix_expr()` 是 `LuaExpr::NameExpr`，名字恰好为 `class`。
+2. 实参里**恰好一个**字符串字面量，作为类名。
+3. 实参里**恰好一个** `LuaClosureExpr`，作为定义体。
 4. 允许还有其它实参（例如将来的父类引用）；第一刀忽略它们，只要 2、3 仍各恰好一个。
 
 不匹配则整段跳过。因此 `foo("Person", function() end)` 不会变成类。
@@ -123,11 +151,12 @@ PLoop 会把类对象写进当前环境，源码里类名只出现在字符串�
 
 ### 3. 成员：property
 
-定义体里，匹配 `LuaCallExpr`：
+只扫描定义体闭包的**直接语句**。对其中的 `LuaCallExprStat` 取这次调用，按与 class 相同的链式/一次调用两种形状匹配 `property`：
 
-- prefix 名字恰好为 `property`
-- 第一个实参是字符串，作为成员名
-- 可选的下一个实参是 table：在该 table 的赋值字段里找键名为 `type` 的字段
+- **链式（主路径）**：外层 prefix 是内层 `CallExpr`；内层 prefix 名为 `property` 且唯一实参是字符串（属性名）；外层唯一实参是 table（可缺省：没有外层调用、只有 `property "Name"` 时类型为 `Any`）。
+- **一次调用（次路径）**：prefix 名为 `property`；恰好一个字符串实参作为属性名；可选一个 table 实参。
+
+table 的赋值字段里找键名为 `type` 的字段。
 
 `type` 值的类型解析（只做这些，否则 `LuaType::Any`）：
 
@@ -142,7 +171,7 @@ PLoop 会把类对象写进当前环境，源码里类名只出现在字符串�
 
 然后：
 
-- `LuaMemberId` 用 `property` 这个 `LuaCallExpr` 的 `syntax_id`（跳转落在整句调用；可接受）
+- `LuaMemberId` 用属性名那个字符串字面量表达式的 `syntax_id`（跳转落在 `property "Name"` 的字符串实参）
 - `LuaMemberKey::Name(属性名)`
 - `LuaMemberFeature::FileFieldDecl`
 - `LuaMemberOwner::Type(class_id)`
@@ -156,7 +185,7 @@ PLoop 会把类对象写进当前环境，源码里类名只出现在字符串�
 
 - 函数名来自 `get_func_name()` 的 `NameExpr`
 - 加入 class：`LuaMemberFeature::FileMethodDecl`，key 为函数名
-- `LuaMemberId` 用该 `LuaFuncStat` 的 syntax id
+- `LuaMemberId` 用该函数名 `NameExpr` 的 syntax id（跳转落在 `function Greet` 的函数名）
 - 成员类型绑成 `LuaType::Signature(LuaSignatureId::from_closure(file_id, &closure))`；闭包取自该 `LuaFuncStat`。decl pass 已经会为这个闭包建签名，这里只引用，不新建一套参数表。
 
 `self` 绑定：若闭包参数列表**第一个参数名**为 `self`（大小写敏感），对该参数的 `LuaDeclId` 执行 `bind_type(..., DocType(LuaType::Ref(class_id)))`。
@@ -191,7 +220,7 @@ PLoop 会把类对象写进当前环境，源码里类名只出现在字符串�
 
 ## 风险与边界
 
-- `class` 不是 PLoop、但恰好 `class("X", function() end)` 的代码会被误伤。第一刀接受；本产品面向 PLoop 工程。
+- `class` 不是 PLoop、但恰好 `class("X", function() end)` 或 `class "X" (function() end)` 的代码会被误伤。第一刀接受；本产品面向 PLoop 工程。
 - 全局插入 `Person` 可能与文件里已有的 `Person` 局部变量重叠。规则是：已有同名 local/global 则只 bind 类型，不插入第二条声明。
 - `__call` 无参签名会让 `Person("Ann")` 在类型上也通过。第一刀接受，不在此时做 `__Arguments__`。
 - `String` 映射到 `LuaType::String`，不是 PLoop 的 `System.String` struct。对补全和标量赋值已经够用；struct 校验留到后续。
